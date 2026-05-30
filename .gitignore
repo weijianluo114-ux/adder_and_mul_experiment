@@ -1,0 +1,28 @@
+# Generated directories
+*.Xil/
+*.cache/
+*.runs/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.sim/
+
+# Log and temporary files
+*.log
+*.jou
+*.str
+*.backup.*
+
+# Database files
+*.db/
+*.data/
+
+# Bitstream files
+*.bit
+*.bin
+*.mcs
+
+# Waveforms
+*.wdb
+*.vcd
+wave/
