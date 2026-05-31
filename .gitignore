@@ -26,3 +26,6 @@
 *.wdb
 *.vcd
 wave/
+
+#others
+open_src/

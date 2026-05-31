@@ -14,7 +14,7 @@ module add_8_skip #(
 
     add_4_skip #(
         .width(4)
-    ) u0 (
+    ) add_4_skip_inst0 (
         .A   (A[4:1]),
         .B   (B[4:1]),
         .cin (cin),
@@ -23,7 +23,7 @@ module add_8_skip #(
     );
     add_4_skip #(
         .width(4)
-    ) u1 (
+    ) add_4_skip_inst1 (
         .A   (A[8:5]),
         .B   (B[8:5]),
         .cin (c4),

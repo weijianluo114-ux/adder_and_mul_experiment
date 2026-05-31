@@ -14,7 +14,7 @@ module add_32_skip #(
 
     add_16_skip #(
         .width(16)
-    ) u0 (
+    ) add_16_skip_inst0 (
         .A   (A[16:1]),
         .B   (B[16:1]),
         .cin (cin),
@@ -23,7 +23,7 @@ module add_32_skip #(
     );
     add_16_skip #(
         .width(16)
-    ) u1 (
+    ) add_16_skip_inst1 (
         .A   (A[32:17]),
         .B   (B[32:17]),
         .cin (c16),
