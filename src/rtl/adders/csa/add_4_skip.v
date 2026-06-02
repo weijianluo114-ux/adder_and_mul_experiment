@@ -12,6 +12,6 @@ module add_4_skip #(
     wire [width:1] p;
     wire           cout_fa;
     assign p = A ^ B;
-    assign {cout_fa, S} = A + B + cin;
+    assign {cout_fa, S} = A + B + {3'b0, cin};
     assign cout = &p ? cin : cout_fa;
 endmodule

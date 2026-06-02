@@ -35,18 +35,24 @@ module add_n_rca #(
 );
 
     /******************************* 网表信号 ***********************************/
-    wire [width-1:0] G;  //进位产生信号
-    wire [width-1:0] P;  //进位传播信号
-
-    wire [width-1:0] C;
+    wire [width:0] c_temp;  //中间的进位信号
 
     /******************************* 组合逻辑 ***********************************/
-    assign G = A & B;  //进位产生
-    assign P = A ^ B;  //进位传播
+    assign c_temp[0] = cin;
+    assign cout = c_temp[width];
 
-    assign C = G | (P & {C[width-2:0], cin});
-    assign S = P ^ {C[width-2:0], cin};
-
-    assign cout = C[width-1];
+    /******************************* 模块例化 ***********************************/
+    genvar i;
+    generate
+        for (i = 0; i < width; i = i + 1) begin : full_adder_inst
+            add_1_full_adder add_1_full_adder_inst (
+                .A   (A[i]),
+                .B   (B[i]),
+                .cin (c_temp[i]),
+                .S   (S[i]),
+                .cout(c_temp[i+1])
+            );
+        end
+    endgenerate
 
 endmodule
